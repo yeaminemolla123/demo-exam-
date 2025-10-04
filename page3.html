@@ -1,0 +1,503 @@
+ <!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ফসল সম্পর্কিত তথ্য - কৃষি তথ্যকেন্দ্র</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {     --primary-color: #2e7d32;
+              --secondary-color: #4caf50;
+            --accent-color: #8bc34a;
+    --light-color: #f1f8e9;
+            --dark-color: #1b5e20;
+        }
+         body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;    background-color: #f9f9f9;
+            line-height: 1.6;
+        }
+        
+ .navbar {
+     background-color: var(--primary-color);
+        }
+        
+     .hero-section {
+     background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+  background-size: cover;
+  background-position: center;
+         color: white;   padding: 80px 0;
+  text-align: center;
+        }
+        
+ .section-title {
+ color: var(--dark-color);
+ border-bottom: 2px solid var(--accent-color);
+ padding-bottom: 10px;
+     margin-bottom: 30px;
+        }
+         .card {
+    transition: transform 0.3s;
+    border: none;
+     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+     margin-bottom: 20px;
+    height: 100%;
+        }
+        
+ .card:hover {
+     transform: translateY(-5px);
+        }
+        
+ .crop-img {
+  height: 200px;
+object-fit: cover;
+ width: 100%;
+        }
+        
+ .category-badge {  
+   position: absolute;
+ top: 10px;
+ right: 10px;
+      background-color: var(--primary-color);
+  color: white;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+        }
+        
+.crop-detail-img {
+      width: 100%;
+      max-height: 400px;
+  object-fit: cover;
+   border-radius: 8px;
+        }
+        .nutrition-item {
+  display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+     border-bottom: 1px solid #eee;
+        }
+        
+ .tab-content {
+    padding: 20px 0;
+        }
+        
+ .nav-tabs .nav-link.active {
+     background-color: var(--primary-color);
+    color: white;
+  border-color: var(--primary-color);
+        }
+        
+.nav-tabs .nav-link {
+ color: var(--dark-color);
+ }
+  footer {
+     background-color: var(--dark-color);
+      color: white;
+padding: 30px 0;
+     margin-top: 50px;
+}
+        
+.btn-primary {
+ background-color: var(--primary-color);
+border-color: var(--primary-color);
+}
+        
+.btn-primary:hover {
+ background-color: var(--dark-color);
+    border-color: var(--dark-color);
+ }
+        
+.crop-category {
+     margin-bottom: 30px;
+}
+        
+.crop-info-table {
+     width: 100%;
+     border-collapse: collapse;
+    }
+        
+.crop-info-table td {
+     padding: 10px;
+ border-bottom: 1px solid #eee; }
+        
+.crop-info-table td:first-child {
+     font-weight: bold;
+     width: 30%;
+ }
+        
+@media (max-width: 768px) {
+     .hero-section {
+         padding: 60px 0;
+ }
+            
+.crop-img {
+     height: 150px;
+ }
+ }
+    </style>
+</head>
+<body>
+       <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-tractor me-2"></i>AgriInfo Hub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="page2.html">Farming Guides</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#crops">Crops</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#pest-control">Pest Control</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="page.html">Contect</a>
+                    </li>
+                 
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+     <section class="hero-section">
+        <div class="container">
+            <h1 class="display-4 fw-bold">ফসল সম্পর্কিত তথ্য</h1>
+     <p class="lead mb-4">বিভিন্ন ফসল সম্পর্কে বিস্তারিত তথ্য - জাত, চাষ পদ্ধতি, মাটির প্রয়োজনীয়তা এবং ফসল কাটার কৌশল</p>
+        </div>
+    </section>
+
+     <section class="py-5">
+        <div class="container">
+            <h2 class="text-center section-title">ফসলের শ্রেণীবিভাগ</h2>
+            <p class="text-center mb-5">প্রধান ফসলের শ্রেণিভিত্তিক উপস্থাপনা - শস্য, ফল, সবজি ও নগদ ফসল</p>
+            
+            <div class="row text-center">
+                <div class="col-md-3 mb-4">
+                    <div class="card crop-category">
+                        <div class="card-body">
+                             
+                 <h4>শস্য ফসল</h4>
+                 <p class="card-text">ধান, গম, ভুট্টা, যব ইত্যাদি প্রধান শস্য ফসল</p>
+                            <a href="#cereals" class="btn btn-primary">দেখুন</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card crop-category">
+                        <div class="card-body">
+                                       <h4>ফল</h4>
+             <p class="card-text">আম, কলা, লিচু, পেয়ারা ইত্যাদি ফল ফসল</p>
+                            <a href="#fruits" class="btn btn-primary">দেখুন</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card crop-category">
+                        <div class="card-body">
+                            
+                    <h4>সবজি</h4>
+                            <p class="card-text">আলু, টমেটো, বেগুন, লাউ ইত্যাদি সবজি ফসল</p>
+            <a href="#vegetables" class="btn btn-primary">দেখুন</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card crop-category">
+                        <div class="card-body">
+                            
+                            <h4>নগদ ফসল</h4>
+      <p class="card-text">পাট, তুলা, ইক্ষু, তামাক ইত্যাদি নগদ ফসল</p>
+                            <a href="#cash-crops" class="btn btn-primary">দেখুন</a>
+       </div>
+                    </div>
+            </div>            </div>
+        </div>
+    </section>
+
+     <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center section-title">ফসলের বিস্তারিত তথ্য</h2>
+       <p class="text-center mb-5">প্রতিটি ফসলের জন্য ছবি, পুষ্টিগুণ এবং ব্যবহার সম্পর্কিত বিস্তারিত প্রোফাইল</p>
+            
+             <div class="text-center mb-4">
+                <button class="btn btn-outline-success me-2 mb-2 active" data-filter="all">সব ফসল</button>
+                <button class="btn btn-outline-success me-2 mb-2" data-filter="cereals">শস্য</button>
+                <button class="btn btn-outline-success me-2 mb-2" data-filter="fruits">ফল</button>
+                <button class="btn btn-outline-success me-2 mb-2" data-filter="vegetables">সবজি</button>
+                <button class="btn btn-outline-success me-2 mb-2" data-filter="cash-crops">নগদ ফসল</button>
+            </div>
+            
+             <div class="row" id="crops-container">
+                 <div class="col-lg-4 col-md-6 mb-4" data-category="cereals">
+                    <div class="card">
+                        <div class="position-relative">
+                            <img src="dn.jpg" class="crop-img" ixlib=rb-1.2.1&auto=format&fit=crop&alt="ধান">
+                            <span class="category-badge">শস্য</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">ধান</h5>
+                            <p class="card-text">বাংলাদেশের প্রধান খাদ্য শস্য। বিভিন্ন জাতের ধান যেমন- ব্রি ধান ২৮, ব্রি ধান ২৯, হাইব্রিড ধান ইত্যাদি চাষ করা হয়।</p>
+           <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#riceModal">বিস্তারিত দেখুন</button>                    </div>
+                    </div>
+                </div>
+                
+                 <div class="col-lg-4 col-md-6 mb-4" data-category="cereals">
+      <div class="card">
+                        <div class="position-relative">
+                 <img src="gm.jpg" class="crop-img" alt="গম">                        <span class="category-badge">শস্য</span>
+            </div>
+                        <div class="card-body">
+         <h5 class="card-title">গম</h5>
+              <p class="card-text">রবি মৌসুমের গুরুত্বপূর্ণ শস্য। বাংলাদেশে প্রধানত সোনালিকা, কাঞ্চন,প্রতিভা প্রভৃতি জাতের গম চাষ হয়।</p>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#wheatModal">বিস্তারিত দেখুন</button>
+                        </div>
+                    </div>
+                </div>
+                
+                 <div class="col-lg-4 col-md-6 mb-4" data-category="fruits">
+                    <div class="card">
+                        <div class="position-relative">
+                            <img src="gm.jpg" class="crop-img" alt="আম">
+                            <span class="category-badge">ফল</span>
+                        </div>
+
+                        <div class="card-body">
+                            <h5 class="card-title">আম</h5>
+                            <p class="card-text">ফলের রাজা নামে পরিচিত আম বাংলাদেশের প্রধান ফল। ল্যাংড়া, হিমসাগর, ফজলী, গোপালভোগ প্রভৃতি জাত রয়েছে।</p>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#mangoModal">বিস্তারিত দেখুন</button>
+                        </div>
+                    </div>
+                </div>
+                
+                 <div class="col-lg-4 col-md-6 mb-4" data-category="fruits">
+                    <div class="card">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="crop-img" alt="কলা">
+                            <span class="category-badge">ফল</span>
+                        </div>
+                        <div class="card-body">
+             <h5 class="card-title">কলা</h5>
+                            <p class="card-text">বাংলাদেশেরএকটি গুরুত্বপূর্ণ ফল ফসল। অমৃতসাগর, চম্পা, অগ্নিশ্বর প্রভৃতি জাতের কলা চাষ হয়।</p>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#bananaModal">বিস্তারিত দেখুন</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-category="vegetables">
+                    <div class="card">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="crop-img"alt="আলু">
+               <span class="category-badge">সবজি</span>
+              </div>
+                        <div class="card-body">
+                            <h5 class="card-title">আলু</h5>
+                      <p class="card-text">বাংলাদেশের দ্বিতীয় প্রধান খাদ্য শস্য। ডায়মন্ড, কার্ডিনাল, গ্রানোলা প্রভৃতি জাতের আলু চাষ করা হয়।</p>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#potatoModal">বিস্তারিত দেখুন</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="y1">
+                    <h1></h1>
+                </div>
+                 <div class="col-lg-4 col-md-6 mb-4" data-category="cash-crops">
+                    <div class="card">
+                        <div class="position-relative">
+                            <img src="pt.jpg" class="crop-img" alt="পাট">
+                            <span class="category-badge">নগদ ফসল</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">পাট</h5>
+                            <p class="card-text">সোনালি আঁশ নামে পরিচিত পাট বাংলাদেশের প্রধান নগদ ফসল। দেশী পাট ও তোষা পাট - এই দুই প্রকারের পাট চাষ হয়।</p>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#juteModal">বিস্তারিত দেখুন</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <div class="modal fade" id="riceModal" tabindex="-1" aria-labelledby="riceModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="riceModalLabel">ধান - বিস্তারিত তথ্য</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="https://images.unsplash.com/photo-1592982537447-7448a3cfb6b3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="crop-detail-img" alt="ধান">
+                        </div>
+                        <div class="col-md-6">
+                            <h4>ধান সম্পর্কে</h4>
+                            <p>ধান বাংলাদেশের প্রধান খাদ্য শস্য এবং অর্থনীতির গুরুত্বপূর্ণ অংশ। বাংলাদেশে প্রায় ১৩০টি স্থানীয় ও উন্নত জাতের ধান চাষ করা হয়।</p>
+                            
+                            <h5 class="mt-4">প্রধান জাতসমূহ:</h5>
+                            <ul>
+                                <li>ব্রি ধান২৮ (উফসী ধান)</li>
+                                <li>ব্রি ধান২৯ (উফসী ধান)</li>
+                                <li>ব্রি ধান৫০ (নেরিকা ধান)</li>
+                                <li>বিনা ধান৭</li>
+                                <li>হাইব্রিড ধান</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <ul class="nav nav-tabs" id="riceTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="cultivation-tab" data-bs-toggle="tab" data-bs-target="#cultivation" type="button" role="tab">চাষ পদ্ধতি</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="soil-tab" data-bs-toggle="tab" data-bs-target="#soil" type="button" role="tab">মাটির প্রয়োজনীয়তা</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="harvest-tab" data-bs-toggle="tab" data-bs-target="#harvest" type="button" role="tab">ফসল কাটার কৌশল</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="nutrition-tab" data-bs-toggle="tab" data-bs-target="#nutrition" type="button" role="tab">পুষ্টিগুণ</button>
+                            </li>
+                        </ul>
+                        <div class="tab-content" id="riceTabContent">
+                            <div class="tab-pane fade show active" id="cultivation" role="tabpanel">
+                                <h5>ধান চাষের পদ্ধতি:</h5>
+                                <p>ধান চাষের জন্য জমি প্রস্তুত করা, বীজ বপন, চারা রোপণ, সেচ প্রদান, সার প্রয়োগ এবং আগাছা নিয়ন্ত্রণ গুরুত্বপূর্ণ। বাংলাদেশে প্রধানত তিন মৌসুমে ধান চাষ করা হয় - আউশ, আমন ও বোরো।</p>
+                                <p>বীজ বপনের আগে বীজ শোধন করা প্রয়োজন। চারা রোপণের উপযুক্ত সময় হলো ২৫-৩৫ দিন বয়সী চারা। জমিতে পর্যাপ্ত পানি সরবরাহ নিশ্চিত করতে হবে।</p>
+                            </div>
+                            <div class="tab-pane fade" id="soil" role="tabpanel">
+                                <h5>মাটির প্রয়োজনীয়তা:</h5>
+                                <p>ধান চাষের জন্য দোআঁশ ও বেলে দোআঁশ মাটি সবচেয়ে উপযোগী। মাটির pH মান ৫.৫ থেকে ৭.০ এর মধ্যে হওয়া উচিত। জৈব পদার্থ সমৃদ্ধ মাটি ধান চাষের জন্য আদর্শ।</p>
+                                <p>মাটিতে পর্যাপ্ত নাইট্রোজেন, ফসফরাস, পটাশ ও জিংক থাকা প্রয়োজন। লবণাক্ততা ও অম্লীয় মাটি ধান চাষের জন্য উপযুক্ত নয়।</p>
+                            </div>
+                            <div class="tab-pane fade" id="harvest" role="tabpanel">
+                                <h5>ফসল কাটার কৌশল:</h5>
+                                <p>ধান কাটার সঠিক সময় হলো যখন ধানের ৮০-৮৫% শিষ পেকে সোনালি রং ধারণ করে। খুব বেশি পাকা অবস্থায় কাটলে ধান ঝরে পড়ার সম্ভাবনা থাকে।</p>
+                                <p>ধান কাটার পর ২-৩ দিন রোদে শুকিয়ে নিতে হবে। মাড়াই ও ঝাড়াইয়ের পর ধান সংরক্ষণের জন্য উপযুক্ত পাত্রে রাখতে হবে।</p>
+                            </div>
+                            <div class="tab-pane fade" id="nutrition" role="tabpanel">
+                                <h5>পুষ্টিগুণ (প্রতি ১০০ গ্রামে):</h5>
+                                <div class="nutrition-item">
+                                    <span>শক্তি</span>
+                                    <span>১৩০ কিলোক্যালরি</span>
+                                </div>
+                                <div class="nutrition-item">
+                                    <span>কার্বোহাইড্রেট</span>
+                                    <span>২৮.৭ গ্রাম</span>
+                                </div>
+                                <div class="nutrition-item">
+                                    <span>প্রোটিন</span>
+                                    <span>২.৭ গ্রাম</span>
+                                </div>
+                                <div class="nutrition-item">
+                                    <span>চর্বি</span>
+                                    <span>০.৩ গ্রাম</span>
+                                </div>
+                                <div class="nutrition-item">
+                                    <span>আঁশ</span>
+                                    <span>০.৪ গ্রাম</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">বন্ধ করুন</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5><i class="fas fa-tractor me-2"></i>কৃষি তথ্যকেন্দ্র</h5>
+                    <p>কৃষকদের জন্য নির্ভরযোগ্য কৃষি তথ্যের উৎস। আধুনিক কৃষি পদ্ধতি ও ফসল চাষ সম্পর্কে বিস্তারিত তথ্য সরবরাহ করি।</p>
+                    <div class="social-icons">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>দ্রুত লিংক</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">হোম</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">চাষ পদ্ধতি</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">ফসল সম্পর্কিত তথ্য</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">রোগ ও পোকামাকড়</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>যোগাযোগ</h5>
+                    <p><i class="fas fa-envelope me-2"></i> info@krishitothya.com</p>
+                    <p><i class="fas fa-phone me-2"></i> +৮৮০ ১XXX-XXXXXX</p>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> কৃষি ভবন, Farmgate, ঢাকা</p>
+                </div>
+            </div>
+            <hr class="bg-white">
+            <div class="text-center pt-3">
+                <p>&copy; ২০২৩ কৃষি তথ্যকেন্দ্র। সর্বস্বত্ব সংরক্ষিত।</p>
+            </div>
+        </div>
+    </footer>
+
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+     <script>
+        document.addEventListener('DOMContentLoaded', function() {
+             const filterButtons = document.querySelectorAll('.btn[data-filter]');
+            const crops = document.querySelectorAll('.col-lg-4[data-category]');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                     filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                     this.classList.add('active');
+                    
+                    const filterValue = this.getAttribute('data-filter');
+                    
+                    crops.forEach(crop => {
+                        if (filterValue === 'all' || crop.getAttribute('data-category') === filterValue) {
+                            crop.style.display = 'block';
+                        } else {
+                            crop.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+             const categoryLinks = document.querySelectorAll('.crop-category .btn');
+            categoryLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetCategory = this.getAttribute('href').substring(1);
+                    
+                     filterButtons.forEach(button => {
+                        if (button.getAttribute('data-filter') === targetCategory) {
+                            button.click();
+                        }
+                    });
+                    
+                     document.getElementById('crops-container').scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

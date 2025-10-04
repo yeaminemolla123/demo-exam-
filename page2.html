@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farming Guides - Agricultural Resources</title>
+ 
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+:root {
+            --primary-color: #2e7d32;
+            --secondary-color: #4caf50;
+            --light-green: #e8f5e9;
+            --dark-green: #1b5e20;
+        }
+         body {
+          
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   background-color: #f9f9f9;
+            color: #333;
+        }
+
+ .navbar { background-color: var(--primary-color);}
+
+hero-section {
+     background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center;
+      background-size: cover;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+ .section-title {
+            color: var(--dark-green);
+         
+            border-bottom: 2px solid var(--secondary-color);
+padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+
+
+
+ .guide-card {
+            border: none;
+           
+            border-radius: 10px;
+           
+             box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+                 transition: transform 0.3s;
+  margin-bottom: 20px;
+            height: 100%;
+        }
+        .guide-card:hover {
+     transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+ .guide-card .card-header {
+ background-color: var(--primary-color);
+  color: white;
+border-radius: 10px 10px 0 0 !important;
+        }
+.category-badge {
+ background-color: var(--secondary-color);
+ color: white;
+  padding: 5px 10px;   border-radius: 20px;
+            font-size: 0.8rem;
+        }
+.step-number {
+  background-color: var(--primary-color);   color: white;
+  width: 30px;
+       height: 30px;
+     display: inline-flex;
+ align-items: center;
+   justify-content: center;
+    margin-right: 10px;
+        }
+  footer {
+      background-color: var(--dark-green);
+    color: white;
+   padding: 40px 0;
+     margin-top: 50px;
+        }
+  
+ .feature-icon {
+  font-size: 2.5rem;
+  color: var(--primary-color);
+ margin-bottom: 15px;
+        }
+
+            </style>
+
+</head>
+<body>
+    <!-- nabbar -->
+     <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-seedling me-2"></i>
+                FarmGuide
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="page2.html">Farming Guides</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="page3.html">Crops</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="">Pest Control</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="page.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+     <section class="hero-section">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Farming Guides & Tutorials</h1>
+            <p class="lead">Comprehensive resources covering various aspects of farming practices, techniques, and methodologies</p>
+            <a href="#guides" class="btn btn-success btn-lg mt-3">Explore Guides</a>
+        </div>
+    </section>
+      <section class="py-5">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-4 mb-4">
+                     
+                    <h3>Comprehensive Guides</h3>
+                    <p>Detailed tutorials covering all aspects of modern and traditional farming practices.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                     
+                    <h3>Organized Categories</h3>
+                    <p>Guides categorized by crop types, seasons, and farming methods for easy navigation.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                  
+                    <h3>Step-by-Step Instructions</h3>
+                    <p>Clear, actionable guidance with tips and best practices for effective farming.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="guides" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center">Farming Guides Collection</h2>
+            
+            <!-- Filter Buttons -->
+            <div class="text-center mb-4">
+                <button class="btn btn-outline-success me-2 mb-2 active" data-filter="all">All Guides</button>
+                <button class="btn btn-outline-success me-2 mb-2" data-filter="crop">By Crop Type</button>
+                <button class="btn btn-outline-success me-2 mb-2" data-filter="season">By Season</button>
+                <button class="btn btn-outline-success me-2 mb-2" data-filter="method">By Farming Method</button>
+            </div>
+            
+            <!-- Guides Grid -->
+            <div class="row">
+                  <div class="col-lg-4 col-md-6 mb-4" data-category="crop">
+                    <div class="card guide-card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">Rice Cultivation Guide</h5>
+                        </div>
+                        <div class="card-body">
+                            <span class="category-badge">Crop Type</span>
+                            <p class="card-text mt-3">Complete guide to growing rice, from seed selection to harvesting techniques.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i> Soil preparation</li>
+                                <li><i class="fas fa-check text-success me-2"></i> Water management</li>
+                                <li><i class="fas fa-check text-success me-2"></i> Pest control</li>
+                            </ul>
+                            <a href="#" class="btn btn-success">Read Guide</a>
+                        </div>
+                    </div>
+                </div>
+                 <div class="col-lg-4 col-md-6 mb-4" data-category="season">
+                    <div class="card guide-card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">Monsoon Season Farming</h5>
+                        </div>
+                        <div class="card-body">
+                            <span class="category-badge">Seasonal</span>
+                            <p class="card-text mt-3">Best practices for farming during the monsoon season, including crop selection and water management.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i> Rainwater harvesting</li>
+                                <li><i class="fas fa-check text-success me-2"></i> Flood prevention</li>
+                                <li><i class="fas fa-check text-success me-2"></i> Monsoon crops</li>
+                            </ul>
+                            <a href="#" class="btn btn-success">Read Guide</a>
+                        </div>
+                    </div>
+                </div>
+                  <div class="col-lg-4 col-md-6 mb-4" data-category="method">
+                    <div class="card guide-card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">Organic Farming Techniques</h5>
+                        </div>
+                        <div class="card-body">
+                            <span class="category-badge">Farming Method</span>
+                            <p class="card-text mt-3">Comprehensive guide to organic farming practices without synthetic chemicals.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i> Natural pest control</li>
+                                <li><i class="fas fa-check text-success me-2"></i> Compost preparation</li>
+                                <li><i class="fas fa-check text-success me-2"></i> Soil health management</li>
+                            </ul>
+                            <a href="#" class="btn btn-success">Read Guide</a>
+                        </div>
+                    </div>
+                </div>
+              <div class="col-lg-4 col-md-6 mb-4" data-category="crop">
+                    <div class="card guide-card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">Vegetable Gardening</h5>
+                        </div>
+                        <div class="card-body">
+                            <span class="category-badge">Crop Type</span>
+                            <p class="card-text mt-3">Guide to growing various vegetables in home gardens or small farms.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i> Seasonal planting calendar</li>
+                                <li><i class="fas fa-check text-success me-2"></i> Companion planting</li>
+                                <li><i class="fas fa-check text-success me-2"></i> Harvesting techniques</li>
+                            </ul>
+                            <a href="#" class="btn btn-success">Read Guide</a>
+                        </div>
+                    </div>
+                </div>  
+                
+                 <div class="col-lg-4 col-md-6 mb-4" data-category="season">
+                    <div class="card guide-card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">Winter Crop Management</h5>
+                        </div>
+                        <div class="card-body">
+                            <span class="category-badge">Seasonal</span>
+                            <p class="card-text mt-3">Strategies for protecting and managing crops during winter months.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i> Frost protection</li>
+                                <li><i class="fas fa-check text-success me-2"></i> Winter irrigation</li>
+                                <li><i class="fas fa-check text-success me-2"></i> Cold-resistant varieties</li>
+                            </ul>
+                            <a href="#" class="btn btn-success">Read Guide</a>
+                        </div>
+                    </div>
+                </div>
+                
+                 <div class="col-lg-4 col-md-6 mb-4" data-category="method">
+                    <div class="card guide-card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">Hydroponics for Beginners</h5>
+                        </div>
+                        <div class="card-body">
+                            <span class="category-badge">Farming Method</span>
+                            <p class="card-text mt-3">Introduction to soilless farming techniques using hydroponic systems.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i> System setup</li>
+                                <li><i class="fas fa-check text-success me-2"></i> Nutrient solutions</li>
+                                <li><i class="fas fa-check text-success me-2"></i> Maintenance tips</li>
+                            </ul>
+                            <a href="#" class="btn btn-success">Read Guide</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+     <section class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center">Step-by-Step Farming Instructions</h2>
+            
+            <div class="step-by-step">
+                <h4 class="mb-4">Example: Preparing Soil for Planting</h4>
+                
+                <div class="d-flex mb-4">
+                    <div class="step-number">1</div>
+                    <div>
+                        <h5>Test Soil Quality</h5>
+                        <p>Collect soil samples and test for pH levels, nutrients, and texture to determine amendments needed.</p>
+                    </div>
+                </div>
+                
+                <div class="d-flex mb-4">
+                    <div class="step-number">2</div>
+                    <div>
+                        <h5>Clear the Land</h5>
+                        <p>Remove weeds, rocks, and debris from the planting area to create a clean growing environment.</p>
+                    </div>
+                </div>
+                
+                <div class="d-flex mb-4">
+                    <div class="step-number">3</div>
+                    <div>
+                        <h5>Add Organic Matter</h5>
+                        <p>Incorporate compost, manure, or other organic materials to improve soil structure and fertility.</p>
+                    </div>
+                </div>
+                
+                <div class="d-flex mb-4">
+                    <div class="step-number">4</div>
+                    <div>
+                        <h5>Till the Soil</h5>
+                        <p>Loosen the soil to a depth of 8-12 inches to improve aeration and root penetration.</p>
+                    </div>
+                </div>
+                
+                <div class="d-flex">
+                    <div class="step-number">5</div>
+                    <div>
+                        <h5>Level and Prepare Beds</h5>
+                        <p>Create raised beds or level the surface, then moisten the soil before planting.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="#" class="btn btn-outline-success">View More Step-by-Step Guides</a>
+            </div>
+        </div>
+    </section>
+
+<footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5><i class="fas fa-seedling me-2"></i> FarmGuide</h5>
+                    <p>Your comprehensive resource for modern farming techniques, guides, and best practices.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white">Home</a></li>
+                        <li><a href="#" class="text-white">Farming Guides</a></li>
+                        <li><a href="#" class="text-white">Seasonal Tips</a></li>
+                        <li><a href="#" class="text-white">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Subscribe to Our Newsletter</h5>
+                    <p>Get the latest farming tips and guides delivered to your inbox.</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Your email">
+                        <button class="btn btn-success" type="button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="text-center">
+                <p>&copy; 2023 FarmGuide. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+<script>
+
+</script>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>
